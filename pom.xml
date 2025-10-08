@@ -4,19 +4,18 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Se preferir estável, troque por 3.4.x e remova os <repositories> SNAPSHOT -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.10-SNAPSHOT</version>
+        <version>3.4.0</version>
         <relativePath/>
     </parent>
 
     <groupId>com.br</groupId>
-    <artifactId>pdvpostocombustivel</artifactId>
+    <artifactId>pdv-frontend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>pdvpostocombustivel</name>
-    <description>Projeto Java OO utilizando CRUD e Swing</description>
+    <name>pdv-frontend</name>
+    <description>Frontend em Spring Boot para o sistema PDV</description>
 
     <properties>
         <java.version>17</java.version>
@@ -25,32 +24,25 @@
     </properties>
 
     <dependencies>
-        <!-- Web + JSON -->
+        <!-- Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- JPA/Hibernate -->
+        <!-- Thymeleaf para renderização de páginas -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
 
-        <!-- Jakarta Validation (Bean Validation) -->
+        <!-- Validação -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-        <!-- Driver PostgreSQL -->
-        <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-
-        <!-- Devtools (apenas dev) -->
+        <!-- DevTools (hot reload durante o desenvolvimento) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
@@ -58,7 +50,7 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- Gerar metadados de configuração (opcional) -->
+        <!-- Processador de configuração -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
@@ -75,7 +67,7 @@
 
     <build>
         <plugins>
-            <!-- Garante compilação em release 17 e passa parâmetros (útil p/ reflection) -->
+            <!-- Compilador -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -91,6 +83,7 @@
                 </configuration>
             </plugin>
 
+            <!-- Plugin do Spring Boot -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -100,27 +93,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <!-- Necessário apenas porque o parent está em SNAPSHOT -->
-    <repositories>
-        <repository>
-            <id>spring-snapshots</id>
-            <name>Spring Snapshots</name>
-            <url>https://repo.spring.io/snapshot</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-        </repository>
-    </repositories>
-
-    <pluginRepositories>
-        <pluginRepository>
-            <id>spring-snapshots</id>
-            <name>Spring Snapshots</name>
-            <url>https://repo.spring.io/snapshot</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-        </pluginRepository>
-    </pluginRepositories>
 </project>
