@@ -1,47 +1,61 @@
 package com.br.pdvfrontend.model;
 
+import java.time.LocalDate;
+
 public class Pessoa {
     private Long id;
-    private String nome;
-    private String cpf;
-    private String email;
-    private String telefone;
-    private String endereco;
-    public Pessoa() {}
+    private String nomeCompleto;
+    private String cpfCnpj;
+    private Long numeroCtps;
+    private LocalDate dataNascimento;
+    private TipoPessoa tipoPessoa;
+
+    // Getters e Setters
     public Long getId() {
         return id;
     }
+
     public void setId(Long id) {
         this.id = id;
     }
-    public String getNome() {
-        return nome;
+
+    public String getNomeCompleto() {
+        return nomeCompleto;
     }
-    public void setNome(String nome) {
-        this.nome = nome;
+
+    public void setNomeCompleto(String nomeCompleto) {
+        this.nomeCompleto = nomeCompleto;
     }
-    public String getCpf() {
-        return cpf;
+
+    public String getCpfCnpj() {
+        return cpfCnpj;
     }
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
+
+    public void setCpfCnpj(String cpfCnpj) {
+        this.cpfCnpj = cpfCnpj;
     }
-    public String getEmail() {
-        return email;
+
+    public Long getNumeroCtps() {
+        return numeroCtps;
     }
-    public void setEmail(String email) {
-        this.email = email;
+
+    public void setNumeroCtps(Long numeroCtps) {
+        this.numeroCtps = numeroCtps;
     }
-    public String getTelefone() {
-        return telefone;
+
+    public LocalDate getDataNascimento() {
+        return dataNascimento;
     }
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
+
+    public void setDataNascimento(LocalDate dataNascimento) {
+        this.dataNascimento = dataNascimento;
     }
-    public String getEndereco() {
-        return endereco;
+
+    public TipoPessoa getTipoPessoa() {
+        return tipoPessoa;
     }
-    public void setEndereco(String endereco) {
-        this.endereco = endereco;
+
+    public void setTipoPessoa(TipoPessoa tipoPessoa) {
+        this.tipoPessoa = tipoPessoa;
     }
 }

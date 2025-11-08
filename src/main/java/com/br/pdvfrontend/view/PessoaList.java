@@ -2,17 +2,27 @@ package com.br.pdvfrontend.view;
 
 import com.br.pdvfrontend.model.Pessoa;
 import com.br.pdvfrontend.service.PessoaService;
+import org.springframework.stereotype.Component;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+@Component
 public class PessoaList extends JFrame {
-    private PessoaService pessoaService = new PessoaService();
+    private final PessoaService pessoaService;
+    private final PessoaForm pessoaForm; // 2. Injeta o formulário
     private JTable table;
+    private DefaultTableModel tableModel;
+    public PessoaList(PessoaService pessoaService, PessoaForm pessoaForm) {
+        this.pessoaService = pessoaService;
+        this.pessoaForm = pessoaForm;
+        setupUI();
+        atualizarTabela();
+    }
 
-    public PessoaList() {
-        setTitle("Cadastro de Pessoas");
+    private void setupUI() {
+        setTitle("Cadastro de Pessoas (Frontend Swing)");
         setSize(1000, 400);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -21,7 +31,7 @@ public class PessoaList extends JFrame {
         JButton btnEditar = new JButton("Editar");
         JButton btnExcluir = new JButton("Excluir");
 
-        btnNovo.addActionListener(e -> new PessoaForm(null, this));
+        btnNovo.addActionListener(e -> abrirFormulario(null));
         btnEditar.addActionListener(e -> editarPessoa());
         btnExcluir.addActionListener(e -> excluirPessoa());
 
@@ -30,41 +40,48 @@ public class PessoaList extends JFrame {
         botoes.add(btnEditar);
         botoes.add(btnExcluir);
 
-        table = new JTable();
+        tableModel = new DefaultTableModel(
+                new Object[]{"ID", "Nome Completo", "CPF/CNPJ", "Nascimento", "Tipo", "CTPS"}, 0);
+        table = new JTable(tableModel);
         JScrollPane scroll = new JScrollPane(table);
 
         add(scroll, BorderLayout.CENTER);
         add(botoes, BorderLayout.SOUTH);
-
-        atualizarTabela();
-        setVisible(true);
     }
 
     public void atualizarTabela() {
-        List<Pessoa> pessoas = pessoaService.listar();
-        DefaultTableModel model = new DefaultTableModel(
-                new Object[]{"ID", "Nome", "CPF", "Email", "Telefone", "Endereço"}, 0);
+        tableModel.setRowCount(0);
 
+        List<Pessoa> pessoas = pessoaService.listar();
         for (Pessoa p : pessoas) {
-            model.addRow(new Object[]{
+            tableModel.addRow(new Object[]{
                     p.getId(),
-                    p.getNome(),
-                    p.getCpf(),
-                    p.getEmail(),
-                    p.getTelefone(),
-                    p.getEndereco()
+                    p.getNomeCompleto(),
+                    p.getCpfCnpj(),
+                    p.getDataNascimento(),
+                    p.getTipoPessoa(),
+                    p.getNumeroCtps()
             });
         }
-        table.setModel(model);
     }
+
+    private void abrirFormulario(Pessoa pessoa) {
+        pessoaForm.carregar(pessoa, this);
+        pessoaForm.setVisible(true);
+    }
+
     private void editarPessoa() {
         int linha = table.getSelectedRow();
         if (linha != -1) {
             Long id = (Long) table.getValueAt(linha, 0);
             Pessoa pessoa = pessoaService.buscarPorId(id);
-            new PessoaForm(pessoa, this);
+            if (pessoa != null) {
+                abrirFormulario(pessoa);
+            } else {
+                JOptionPane.showMessageDialog(this, "Pessoa não existe!(ID: " + id + ")", "Error!", JOptionPane.ERROR_MESSAGE);
+            }
         } else {
-            JOptionPane.showMessageDialog(this, "Selecione uma pessoa para editar.");
+            JOptionPane.showMessageDialog(this, "Selecione pessoa para editar.");
         }
     }
 
@@ -72,9 +89,8 @@ public class PessoaList extends JFrame {
         int linha = table.getSelectedRow();
         if (linha != -1) {
             Long id = (Long) table.getValueAt(linha, 0);
-
             int confirm = JOptionPane.showConfirmDialog(this,
-                    "Tem certeza que deseja excluir esta pessoa?", "Confirmação", JOptionPane.YES_NO_OPTION);
+                    "Tem certeza que deseja excluir esta pessoa (ID: " + id + ")?????", "Confirmação", JOptionPane.YES_NO_OPTION);
 
             if (confirm == JOptionPane.YES_OPTION) {
                 pessoaService.deletar(id);
